@@ -213,7 +213,10 @@ def main():
             print(f"Screen recording saved: {screen_data['filename']}")
         
         video_data = video_recorder.stop_recording()
-        print(f"Webcam recording saved: {video_data['filename']}")
+        if video_data:
+            print(f"Webcam recording saved: {video_data['filename']}")
+        else:
+             print("Webcam recording failed")
         
         if cap.isOpened():
             cap.release()
